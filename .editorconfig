@@ -1,0 +1,5 @@
+root = true
+
+[*.cs]
+# Disable namespace matches folder structure rule
+dotnet_diagnostic.IDE0130.severity = none
