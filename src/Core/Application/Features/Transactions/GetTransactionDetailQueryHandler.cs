@@ -1,0 +1,18 @@
+using Application.Abstractions.Persistence;
+using AutoMapper;
+using Domain.Entities;
+using MediatR;
+
+namespace Application.Features.Transactions;
+
+public class GetTransactionDetailQueryHandler(IMapper mapper, IAsyncRepository<Transaction> transactionRepository) : IRequestHandler<GetTransactionDetailQuery, TransactionDetailVm>
+{
+    private readonly IMapper _mapper = mapper;
+    private readonly IAsyncRepository<Transaction> _transactionRepository = transactionRepository;
+
+    public async Task<TransactionDetailVm> Handle(GetTransactionDetailQuery request, CancellationToken cancellationToken)
+    {
+        var transaction = await _transactionRepository.GetByIdAsync(request.Id);
+        return _mapper.Map<TransactionDetailVm>(transaction);
+    }
+}
