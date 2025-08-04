@@ -3,7 +3,7 @@ using AutoMapper;
 using Domain.Entities;
 using MediatR;
 
-namespace Application.Features.Transactions;
+namespace Application.Features.Transactions.Queries.GetTransactionDetail;
 
 public class GetTransactionDetailQueryHandler(IMapper mapper, IAsyncRepository<Transaction> transactionRepository) : IRequestHandler<GetTransactionDetailQuery, TransactionDetailVm>
 {

@@ -1,6 +1,6 @@
 using Domain.Enums;
 
-namespace Application.Features.Transactions;
+namespace Application.Features.Transactions.Queries.GetTransactionsList;
 
 public class TransactionListVm
 {

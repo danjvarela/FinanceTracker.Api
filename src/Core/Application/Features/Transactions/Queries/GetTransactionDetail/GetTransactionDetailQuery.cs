@@ -1,6 +1,6 @@
 using MediatR;
 
-namespace Application.Features.Transactions;
+namespace Application.Features.Transactions.Queries.GetTransactionDetail;
 
 public class GetTransactionDetailQuery : IRequest<TransactionDetailVm>
 {

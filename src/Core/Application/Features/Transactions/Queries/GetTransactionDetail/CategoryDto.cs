@@ -1,4 +1,4 @@
-namespace Application.Features.Transactions;
+namespace Application.Features.Transactions.Queries.GetTransactionDetail;
 
 public class CategoryDto
 {
