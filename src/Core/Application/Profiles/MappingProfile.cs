@@ -1,6 +1,4 @@
-using Application.Features.Transactions;
 using AutoMapper;
-using Domain.Entities;
 
 namespace Application.Profiles;
 
@@ -8,10 +6,11 @@ public class MappingProfile : Profile
 {
     public MappingProfile()
     {
-        CreateMap<Transaction, TransactionListVm>();
-        CreateMap<Transaction, TransactionDetailVm>();
+        CreateMap<Domain.Entities.Transaction, Features.Transactions.Queries.GetTransactionDetail.TransactionDetailVm>();
+        CreateMap<Domain.Entities.Transaction, Features.Transactions.Queries.GetTransactionsList.TransactionListVm>();
 
-        CreateMap<Category, CategoryDto>();
+        CreateMap<Domain.Entities.Category, Features.Transactions.Queries.GetTransactionDetail.CategoryDto>();
+        CreateMap<Domain.Entities.Category, Features.Transactions.Queries.GetTransactionsList.CategoryDto>();
     }
 }
 
