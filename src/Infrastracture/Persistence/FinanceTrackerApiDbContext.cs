@@ -14,6 +14,7 @@ public class FinanceTrackerApiDbContext(DbContextOptions<FinanceTrackerApiDbCont
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder);
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(FinanceTrackerApiDbContext).Assembly);
     }
 
