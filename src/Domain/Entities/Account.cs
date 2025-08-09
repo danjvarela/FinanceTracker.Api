@@ -3,9 +3,9 @@ using Domain.Common;
 namespace Domain.Entities;
 
 
-public sealed class Account(Guid id, string name) : Entity(id)
+public sealed class Account(Guid id) : Entity(id)
 {
-    public string Name { get; set; } = name;
+    public string Name { get; set; } = string.Empty;
 
     public decimal Balance { get; set; }
 }

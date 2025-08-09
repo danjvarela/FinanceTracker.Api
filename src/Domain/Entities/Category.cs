@@ -3,9 +3,9 @@ using Domain.Common;
 
 namespace Domain.Entities;
 
-public sealed class Category(Guid id, string name, TransactionType type) : Entity(id)
+public sealed class Category(Guid id) : Entity(id)
 {
-    public string Name { get; set; } = name;
+    public string Name { get; set; } = string.Empty;
 
-    public TransactionType Type { get; set; } = type;
+    public TransactionType Type { get; set; }
 }

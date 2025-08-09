@@ -24,7 +24,7 @@ public static class PersistenceServiceRegistration
 
         services.AddDbContext<FinanceTrackerApiDbContext>(options =>
         {
-            options.UseSqlite(configuration.GetConnectionString("FinanceTrackerApiConnectionString"));
+            options.UseSqlite(connectionString);
         });
 
         services.AddScoped(typeof(IAsyncRepository<>), typeof(BaseRepository<>));
