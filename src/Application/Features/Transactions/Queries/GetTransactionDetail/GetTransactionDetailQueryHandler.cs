@@ -1,4 +1,5 @@
 using Application.Abstractions.Persistence;
+using Application.Exceptions;
 using AutoMapper;
 using Domain.Entities;
 using MediatR;
@@ -13,6 +14,12 @@ public class GetTransactionDetailQueryHandler(IMapper mapper, IAsyncRepository<T
     public async Task<TransactionDetailVm> Handle(GetTransactionDetailQuery request, CancellationToken cancellationToken)
     {
         var transaction = await _transactionRepository.GetByIdAsync(request.Id);
+
+        if (transaction == null)
+        {
+            throw new NotFoundException(nameof(transaction), request.Id);
+        }
+
         return _mapper.Map<TransactionDetailVm>(transaction);
     }
 }

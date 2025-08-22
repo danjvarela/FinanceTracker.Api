@@ -1,3 +1,5 @@
+using System.Text.Json;
+using Api.Middleware;
 using Application;
 using Persistence;
 
@@ -10,7 +12,8 @@ public static class StartupExtensions
         builder.Services.AddApplicationServices();
         builder.Services.AddPersistenceServices(builder.Configuration);
 
-        builder.Services.AddControllers();
+        builder.Services.AddControllers()
+            .AddJsonOptions(options => options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase);
 
         builder.Services.AddCors(options => options.AddPolicy(
                     "open",
@@ -30,6 +33,8 @@ public static class StartupExtensions
         app.UseCors("open");
         app.UseHttpsRedirection();
         app.MapControllers();
+
+        app.UseCustomExceptionHandler();
 
         return app;
     }

@@ -1,0 +1,53 @@
+using System.Net;
+using System.Text.Json;
+using Application.Exceptions;
+using Application.Responses;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
+
+namespace Api.Middleware;
+
+public class ExceptionHandlerMiddleware(RequestDelegate next, IOptions<JsonOptions> jsonOptions)
+{
+    private readonly RequestDelegate _next = next;
+    private readonly JsonSerializerOptions _jsonOptions = jsonOptions.Value.JsonSerializerOptions;
+
+    public async Task InvokeAsync(HttpContext context)
+    {
+        try
+        {
+            await _next(context);
+        }
+        catch (Exception ex)
+        {
+            await ConvertException(context, ex);
+        }
+    }
+
+    private Task ConvertException(HttpContext context, Exception ex)
+    {
+        HttpStatusCode statusCode = HttpStatusCode.InternalServerError;
+
+        context.Response.ContentType = "application/json";
+
+        var result = string.Empty;
+
+        switch (ex)
+        {
+            case NotFoundException:
+                statusCode = HttpStatusCode.NotFound;
+                break;
+        }
+
+        context.Response.StatusCode = (int)statusCode;
+
+
+        if (result == string.Empty)
+        {
+            result = JsonSerializer.Serialize(new BaseResponse() { Errors = [ex.Message] }, _jsonOptions);
+        }
+
+
+        return context.Response.WriteAsync(result);
+    }
+}
