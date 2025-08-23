@@ -1,8 +1,8 @@
 namespace Domain.Common;
 
-public abstract class Entity(Guid id)
+public abstract class Entity
 {
-    public Guid Id { get; protected set; } = id;
+    public Guid Id { get; protected set; }
 
     public DateTime CreatedAt { get; set; }
 

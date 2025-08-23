@@ -3,7 +3,7 @@ using Domain.Enums;
 
 namespace Domain.Entities;
 
-public sealed class Transaction(Guid id) : Entity(id)
+public sealed class Transaction : Entity
 {
     public string Description { get; set; } = string.Empty;
 

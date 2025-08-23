@@ -38,6 +38,10 @@ public class ExceptionHandlerMiddleware(RequestDelegate next, IOptions<JsonOptio
             case NotFoundException:
                 statusCode = HttpStatusCode.NotFound;
                 break;
+            case ValidationException validationException:
+                statusCode = HttpStatusCode.BadRequest;
+                result = JsonSerializer.Serialize(new ErrorResponse() { Errors = validationException.Errors });
+                break;
         }
 
         context.Response.StatusCode = (int)statusCode;

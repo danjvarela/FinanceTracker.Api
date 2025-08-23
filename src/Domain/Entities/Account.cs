@@ -3,7 +3,7 @@ using Domain.Common;
 namespace Domain.Entities;
 
 
-public sealed class Account(Guid id) : Entity(id)
+public sealed class Account : Entity
 {
     public string Name { get; set; } = string.Empty;
 

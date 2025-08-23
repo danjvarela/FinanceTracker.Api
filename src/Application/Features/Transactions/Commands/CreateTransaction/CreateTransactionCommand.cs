@@ -1,0 +1,19 @@
+using Domain.Enums;
+using MediatR;
+
+namespace Application.Features.Transactions.Commands.CreateTransaction;
+
+public class CreateTransactionCommand : IRequest<CreateTransactionCommandResponse>
+{
+    public string Description { get; set; } = default!;
+
+    public decimal Amount { get; set; }
+
+    public DateTime Date { get; set; }
+
+    public TransactionType Type { get; set; }
+
+    public Guid CategoryId { get; set; }
+
+    public Guid AccountId { get; set; }
+}

@@ -1,3 +1,4 @@
+using Application.Features.Transactions.Commands.CreateTransaction;
 using Application.Features.Transactions.Queries.GetTransactionDetail;
 using Application.Features.Transactions.Queries.GetTransactionsList;
 using Application.Responses;
@@ -27,5 +28,15 @@ public class TransactionsController(IMediator mediator) : Controller
     {
         var getTransactionDetailQuery = new GetTransactionDetailQuery() { Id = id };
         return Ok(await _mediator.Send(getTransactionDetailQuery));
+    }
+
+    [HttpPost("", Name = "CreateTransaction")]
+    [ProducesResponseType(typeof(CreateTransactionCommandResponse), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> CreateTransaction([FromBody] CreateTransactionCommand createTransactionCommand)
+    {
+        var dto = await _mediator.Send(createTransactionCommand);
+        return CreatedAtAction(nameof(GetTransactionDetail), dto);
     }
 }
