@@ -13,7 +13,7 @@ public class GetTransactionsListQueryHandler(IMapper mapper, IAsyncRepository<Tr
     public async Task<GetTransactionsListQueryResponse> Handle(GetTransactionsListQuery request, CancellationToken cancellationToken)
     {
         var allTransactions = (await _transactionRepository.ListAllAsync()).OrderBy(x => x.Date);
-        var dtos = _mapper.Map<List<TransactionsListVm>>(allTransactions);
+        var dtos = _mapper.Map<List<TransactionsListDto>>(allTransactions);
         return new GetTransactionsListQueryResponse() { Data = dtos };
     }
 }

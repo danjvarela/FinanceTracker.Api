@@ -2,7 +2,21 @@ using Domain.Enums;
 
 namespace Application.Features.Transactions.Queries.GetTransactionsList;
 
-public class TransactionsListVm
+public class CategoryDto
+{
+    public Guid Id { get; set; }
+
+    public string Name { get; set; } = default!;
+}
+
+public class AccountDto
+{
+    public Guid Id { get; set; }
+
+    public string Name { get; set; } = default!;
+}
+
+public class TransactionsListDto
 {
     public Guid Id { get; set; }
 
@@ -15,4 +29,6 @@ public class TransactionsListVm
     public TransactionType Type { get; set; }
 
     public CategoryDto Category { get; set; } = default!;
+
+    public AccountDto Account { get; set; } = default!;
 };

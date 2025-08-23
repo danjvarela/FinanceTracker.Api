@@ -20,7 +20,7 @@ public class GetTransactionDetailQueryHandler(IMapper mapper, IAsyncRepository<T
             throw new NotFoundException(nameof(transaction), request.Id);
         }
 
-        var dto = _mapper.Map<TransactionDetailVm>(transaction);
+        var dto = _mapper.Map<TransactionDetailDto>(transaction);
         return new GetTransactionDetailQueryResponse() { Data = dto };
     }
 }
