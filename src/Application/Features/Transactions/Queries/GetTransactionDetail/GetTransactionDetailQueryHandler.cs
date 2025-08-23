@@ -6,12 +6,12 @@ using MediatR;
 
 namespace Application.Features.Transactions.Queries.GetTransactionDetail;
 
-public class GetTransactionDetailQueryHandler(IMapper mapper, IAsyncRepository<Transaction> transactionRepository) : IRequestHandler<GetTransactionDetailQuery, TransactionDetailVm>
+public class GetTransactionDetailQueryHandler(IMapper mapper, IAsyncRepository<Transaction> transactionRepository) : IRequestHandler<GetTransactionDetailQuery, GetTransactionDetailQueryResponse>
 {
     private readonly IMapper _mapper = mapper;
     private readonly IAsyncRepository<Transaction> _transactionRepository = transactionRepository;
 
-    public async Task<TransactionDetailVm> Handle(GetTransactionDetailQuery request, CancellationToken cancellationToken)
+    public async Task<GetTransactionDetailQueryResponse> Handle(GetTransactionDetailQuery request, CancellationToken cancellationToken)
     {
         var transaction = await _transactionRepository.GetByIdAsync(request.Id);
 
@@ -20,6 +20,7 @@ public class GetTransactionDetailQueryHandler(IMapper mapper, IAsyncRepository<T
             throw new NotFoundException(nameof(transaction), request.Id);
         }
 
-        return _mapper.Map<TransactionDetailVm>(transaction);
+        var dto = _mapper.Map<TransactionDetailVm>(transaction);
+        return new GetTransactionDetailQueryResponse() { Data = dto };
     }
 }

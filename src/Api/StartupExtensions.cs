@@ -2,6 +2,7 @@ using System.Text.Json;
 using Api.Middleware;
 using Application;
 using Persistence;
+using Scalar.AspNetCore;
 
 namespace Api;
 
@@ -25,6 +26,9 @@ public static class StartupExtensions
                     .AllowCredentials()
                     ));
 
+
+        builder.Services.AddOpenApi();
+
         return builder.Build();
     }
 
@@ -33,8 +37,9 @@ public static class StartupExtensions
         app.UseCors("open");
         app.UseHttpsRedirection();
         app.MapControllers();
-
         app.UseCustomExceptionHandler();
+        app.MapOpenApi();
+        app.MapScalarApiReference();
 
         return app;
     }

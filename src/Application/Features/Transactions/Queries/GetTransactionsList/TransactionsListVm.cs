@@ -2,7 +2,7 @@ using Domain.Enums;
 
 namespace Application.Features.Transactions.Queries.GetTransactionsList;
 
-public class TransactionListVm
+public class TransactionsListVm
 {
     public Guid Id { get; set; }
 
