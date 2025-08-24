@@ -26,7 +26,7 @@ public class ExceptionHandlerMiddleware(RequestDelegate next, IOptions<JsonOptio
 
     private Task ConvertException(HttpContext context, Exception ex)
     {
-        HttpStatusCode statusCode = HttpStatusCode.InternalServerError;
+        var statusCode = HttpStatusCode.InternalServerError;
 
         context.Response.ContentType = "application/json";
 
@@ -40,7 +40,10 @@ public class ExceptionHandlerMiddleware(RequestDelegate next, IOptions<JsonOptio
                 break;
             case ValidationException validationException:
                 statusCode = HttpStatusCode.BadRequest;
-                result = JsonSerializer.Serialize(new ErrorResponse() { Errors = validationException.Errors });
+                result = JsonSerializer.Serialize(new ErrorResponse { Errors = validationException.Errors });
+                break;
+            case ConflictException:
+                statusCode = HttpStatusCode.Conflict;
                 break;
         }
 
@@ -48,9 +51,8 @@ public class ExceptionHandlerMiddleware(RequestDelegate next, IOptions<JsonOptio
 
 
         if (result == string.Empty)
-        {
-            result = JsonSerializer.Serialize(new ErrorResponse() { Errors = [ex.Message], TraceId = traceId }, _jsonOptions);
-        }
+            result = JsonSerializer.Serialize(new ErrorResponse { Errors = [ex.Message], TraceId = traceId },
+                _jsonOptions);
 
         return context.Response.WriteAsync(result);
     }
