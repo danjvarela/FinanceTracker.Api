@@ -13,7 +13,9 @@ public sealed class Transaction : Entity
 
     public TransactionType Type { get; set; }
 
+    public Guid CategoryId { get; set; }
     public Category Category { get; set; } = default!;
 
+    public Guid AccountId { get; set; }
     public Account Account { get; set; } = default!;
 }

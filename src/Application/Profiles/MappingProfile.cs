@@ -10,6 +10,7 @@ public class MappingProfile : Profile
         CreateMap<Domain.Entities.Transaction, Features.Transactions.Queries.GetTransactionsList.TransactionDto>();
         CreateMap<Domain.Entities.Transaction, Features.Transactions.Commands.CreateTransaction.TransactionDto>();
         CreateMap<Features.Transactions.Commands.CreateTransaction.CreateTransactionCommand, Domain.Entities.Transaction>();
+        CreateMap<Features.Transactions.Commands.UpdateTransaction.UpdateTransactionCommand, Domain.Entities.Transaction>();
 
         CreateMap<Features.Categories.Commands.CreateCategory.CreateCategoryCommand, Domain.Entities.Category>();
         CreateMap<Features.Categories.Commands.UpdateCategory.UpdateCategoryCommand, Domain.Entities.Category>();

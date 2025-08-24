@@ -25,11 +25,10 @@ public class CreateTransactionCommandHandler(
 
         if (!validationResult.IsValid) throw new ValidationException(validationResult);
 
-        var category = await _categoryRepository.GetByIdAsync(request.CategoryId);
-        var account = await _accountRepository.GetByIdAsync(request.AccountId);
-
-        if (category == null) throw new NotFoundException(nameof(Category).ToLower(), request.CategoryId);
-        if (account == null) throw new NotFoundException(nameof(Account).ToLower(), request.CategoryId);
+        if (!await _categoryRepository.CategoryExists(request.CategoryId))
+            throw new NotFoundException(nameof(Category).ToLower(), request.CategoryId);
+        if (!await _accountRepository.AccountExists(request.AccountId))
+            throw new NotFoundException(nameof(Account).ToLower(), request.AccountId);
 
         var transaction = _mapper.Map<Transaction>(request);
         transaction = await _transactionRepository.AddAsync(transaction);
