@@ -11,20 +11,19 @@ public class CreateTransactionCommandValidator : AbstractValidator<CreateTransac
             .MaximumLength(128);
 
         RuleFor(t => t.Amount)
-            .NotEmpty()
+            .NotNull()
             .GreaterThan(0);
 
         RuleFor(t => t.Date)
-            .NotEmpty();
+            .NotNull();
 
         RuleFor(t => t.Type)
-            .NotEmpty();
+            .NotNull();
 
         RuleFor(t => t.CategoryId)
-            .NotEmpty();
+            .NotNull();
 
         RuleFor(t => t.AccountId)
-            .NotEmpty();
+            .NotNull();
     }
-
 }

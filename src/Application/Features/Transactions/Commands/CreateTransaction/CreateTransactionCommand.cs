@@ -5,7 +5,7 @@ namespace Application.Features.Transactions.Commands.CreateTransaction;
 
 public class CreateTransactionCommand : IRequest<CreateTransactionCommandResponse>
 {
-    public string Description { get; set; } = default!;
+    public string Description { get; set; } = string.Empty;
 
     public decimal Amount { get; set; }
 
