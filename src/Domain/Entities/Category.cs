@@ -1,5 +1,4 @@
 using Domain.Enums;
-using Domain.Common;
 
 namespace Domain.Entities;
 

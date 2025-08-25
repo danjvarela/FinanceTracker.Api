@@ -1,4 +1,4 @@
-using Application.Responses;
+using Domain.Common.Responses;
 
 namespace Application.Features.Accounts.Queries.GetAccountDetail;
 

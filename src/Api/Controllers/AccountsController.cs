@@ -2,7 +2,7 @@ using Application.Features.Accounts.Commands.CreateAccount;
 using Application.Features.Accounts.Commands.UpdateAccount;
 using Application.Features.Accounts.Queries.GetAccountsList;
 using Application.Features.Accounts.Queries.GetAccountDetail;
-using Application.Responses;
+using Domain.Common.Responses;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 

@@ -1,4 +1,4 @@
-using Application.Responses;
+using Domain.Common.Responses;
 using Domain.Enums;
 using MediatR;
 
