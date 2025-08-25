@@ -1,4 +1,4 @@
-using Domain.Common.Responses;
+using Domain.Responses;
 
 namespace Application.Features.Transactions.Queries.GetTransactionDetail;
 

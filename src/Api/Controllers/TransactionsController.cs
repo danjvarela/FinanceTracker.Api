@@ -3,7 +3,7 @@ using Application.Features.Transactions.Commands.DeleteTransaction;
 using Application.Features.Transactions.Commands.UpdateTransaction;
 using Application.Features.Transactions.Queries.GetTransactionDetail;
 using Application.Features.Transactions.Queries.GetTransactionsList;
-using Domain.Common.Responses;
+using Domain.Responses;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 

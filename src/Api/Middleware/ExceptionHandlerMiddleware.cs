@@ -1,7 +1,7 @@
 using System.Net;
 using System.Text.Json;
 using Application.Exceptions;
-using Domain.Common.Responses;
+using Domain.Responses;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 

@@ -1,4 +1,4 @@
-namespace Domain.Common.Responses;
+namespace Domain.Responses;
 
 public class ErrorResponse
 {

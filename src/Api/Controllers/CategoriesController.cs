@@ -2,7 +2,7 @@ using Application.Features.Categories.Commands.CreateCategory;
 using Application.Features.Categories.Commands.UpdateCategory;
 using Application.Features.Categories.Queries.GetCategoriesList;
 using Application.Features.Categories.Queries.GetCategoryDetail;
-using Domain.Common.Responses;
+using Domain.Responses;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
