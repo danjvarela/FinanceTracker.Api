@@ -18,6 +18,6 @@ public class CategoryRepository(FinanceTrackerApiDbContext dbContext)
 
     public async Task<bool> CategoryExists(int id)
     {
-        return await _dbContext.Categories.AnyAsync(c => c.Id == id); 
+        return await _dbContext.Categories.AnyAsync(c => c.Id == id);
     }
 }

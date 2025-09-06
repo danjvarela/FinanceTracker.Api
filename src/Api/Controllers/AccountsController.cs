@@ -22,7 +22,7 @@ public class AccountsController(IMediator mediator) : Controller
         var response = await _mediator.Send(getAccountDetailQuery);
         return Ok(response);
     }
-    
+
     [HttpGet("", Name = "GetAllAccounts")]
     [ProducesResponseType(typeof(GetAccountsListQueryResponse), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAllAccounts()
@@ -46,7 +46,7 @@ public class AccountsController(IMediator mediator) : Controller
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> UpdateAccount(int id, [FromBody] UpdateAccountDto updateAccountDto)
     {
-        var command = new UpdateAccountCommand() {Id = id, Name = updateAccountDto.Name};
+        var command = new UpdateAccountCommand() { Id = id, Name = updateAccountDto.Name };
         await _mediator.Send(command);
         return NoContent();
     }
