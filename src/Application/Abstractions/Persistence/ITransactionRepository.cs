@@ -11,6 +11,8 @@ public interface ITransactionRepository : IAsyncRepository<Transaction>
         string? Search,
         int? CategoryId,
         int? AccountId,
-        TransactionType? Type
+        TransactionType? Type,
+        DateTime? DateFrom,
+        DateTime? DateTo
     );
 }

@@ -9,4 +9,6 @@ public class GetTransactionsListQuery : IRequest<GetTransactionsListQueryRespons
     public int? CategoryId { get; set; }
     public int? AccountId { get; set; }
     public TransactionType? Type { get; set; }
+    public DateTime? DateFrom { get; set; }
+    public DateTime? DateTo { get; set; }
 }

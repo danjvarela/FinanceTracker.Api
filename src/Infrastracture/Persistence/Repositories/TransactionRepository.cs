@@ -13,7 +13,14 @@ public class TransactionRepository(FinanceTrackerApiDbContext dbContext) : BaseR
         return await _dbContext.Transactions.AnyAsync(t => t.Id == id);
     }
 
-    public async Task<IReadOnlyList<Transaction>> GetFilteredTransactionsAsync(string? Search, int? CategoryId, int? AccountId, TransactionType? Type)
+    public async Task<IReadOnlyList<Transaction>> GetFilteredTransactionsAsync(
+        string? Search,
+        int? CategoryId,
+        int? AccountId,
+        TransactionType? Type,
+        DateTime? DateFrom,
+        DateTime? DateTo
+    )
     {
         var collection = _dbContext.Transactions as IQueryable<Transaction>;
 
@@ -37,6 +44,16 @@ public class TransactionRepository(FinanceTrackerApiDbContext dbContext) : BaseR
         if (Type != null)
         {
             collection = collection.Where(t => t.Type == Type);
+        }
+
+        if (DateFrom != null)
+        {
+            collection = collection.Where(t => t.Date >= DateFrom);
+        }
+
+        if (DateTo != null)
+        {
+            collection = collection.Where(t => t.Date <= DateTo);
         }
 
         return await collection.ToListAsync();
