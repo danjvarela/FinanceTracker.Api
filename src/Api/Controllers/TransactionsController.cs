@@ -27,7 +27,7 @@ public class TransactionsController(IMediator mediator) : Controller
     [HttpGet("{id}", Name = "GetTransactionDetail")]
     [ProducesResponseType(typeof(GetTransactionDetailQueryResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> GetTransactionDetails(Guid id)
+    public async Task<IActionResult> GetTransactionDetails(int id)
     {
         var request = new GetTransactionDetailQuery { Id = id };
         var response = await _mediator.Send(request);
@@ -48,7 +48,7 @@ public class TransactionsController(IMediator mediator) : Controller
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status400BadRequest)]
-    public async Task<IActionResult> UpdateTransaction(Guid id,
+    public async Task<IActionResult> UpdateTransaction(int id,
         [FromBody] UpdateTransactionDto updateTransactionDto)
     {
         var request = new UpdateTransactionCommand
@@ -68,7 +68,7 @@ public class TransactionsController(IMediator mediator) : Controller
     [HttpDelete("{id}", Name = "DeleteTransaction")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> DeleteTransaction(Guid id)
+    public async Task<IActionResult> DeleteTransaction(int id)
     {
         var request = new DeleteTransactionCommand { Id = id };
         await _mediator.Send(request);

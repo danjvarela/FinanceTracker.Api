@@ -6,5 +6,5 @@ namespace Application.Abstractions.Persistence;
 public interface ICategoryRepository : IAsyncRepository<Category>
 {
     public Task<bool> CategoryWithNameAndTypeExists(string name, TransactionType type);
-    public Task<bool> CategoryExists(Guid id);
+    public Task<bool> CategoryExists(int id);
 }

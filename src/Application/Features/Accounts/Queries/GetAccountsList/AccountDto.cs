@@ -2,6 +2,6 @@ namespace Application.Features.Accounts.Queries.GetAccountsList;
 
 public class AccountDto
 {
-    public Guid Id { get; set; }
+    public int Id { get; set; }
     public string Name { get; set; } = string.Empty;
 }

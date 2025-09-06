@@ -2,7 +2,7 @@ namespace Application.Abstractions.Persistence;
 
 public interface IAsyncRepository<T> where T : class
 {
-    Task<T?> GetByIdAsync(Guid id);
+    Task<T?> GetByIdAsync(int id);
 
     Task<IReadOnlyList<T>> ListAllAsync();
 

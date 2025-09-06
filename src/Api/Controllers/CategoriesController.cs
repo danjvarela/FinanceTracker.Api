@@ -16,7 +16,7 @@ public class CategoriesController(IMediator mediator) : Controller
 
     [HttpGet("{id}", Name = "GetCategoryDetails")]
     [ProducesResponseType(typeof(GetCategoryDetailQueryResponse), StatusCodes.Status200OK)]
-    public async Task<IActionResult> GetCategoryDetails(Guid id)
+    public async Task<IActionResult> GetCategoryDetails(int id)
     {
         var getCategoryDetailQuery = new GetCategoryDetailQuery { Id = id };
         var response = await _mediator.Send(getCategoryDetailQuery);
@@ -44,7 +44,7 @@ public class CategoriesController(IMediator mediator) : Controller
     [HttpPut("{id}", Name = "UpdateCategory")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> UpdateCategory(Guid id, [FromBody] UpdateCategoryDto updateCategoryDto)
+    public async Task<IActionResult> UpdateCategory(int id, [FromBody] UpdateCategoryDto updateCategoryDto)
     {
         var command = new UpdateCategoryCommand() {Id = id, Name = updateCategoryDto.Name, Type = updateCategoryDto.Type};
         await _mediator.Send(command);

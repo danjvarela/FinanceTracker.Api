@@ -16,7 +16,7 @@ public class CategoryRepository(FinanceTrackerApiDbContext dbContext)
             EF.Functions.Like(c.Name.ToUpper(), name.ToUpper()) && c.Type == type);
     }
 
-    public async Task<bool> CategoryExists(Guid id)
+    public async Task<bool> CategoryExists(int id)
     {
         return await _dbContext.Categories.AnyAsync(c => c.Id == id); 
     }

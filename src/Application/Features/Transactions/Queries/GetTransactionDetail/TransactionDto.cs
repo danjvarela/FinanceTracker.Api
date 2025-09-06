@@ -4,7 +4,7 @@ namespace Application.Features.Transactions.Queries.GetTransactionDetail;
 
 public class TransactionDto
 {
-    public Guid Id { get; set; }
+    public int Id { get; set; }
 
     public string Description { get; set; } = string.Empty;
 
@@ -14,7 +14,7 @@ public class TransactionDto
 
     public TransactionType Type { get; set; }
 
-    public Guid CategoryId { get; set; }
+    public int CategoryId { get; set; }
 
-    public Guid AccountId { get; set; }
+    public int AccountId { get; set; }
 }

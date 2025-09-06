@@ -13,7 +13,7 @@ public class AccountRepository(FinanceTrackerApiDbContext dbContext) : BaseRepos
             EF.Functions.Like(a.Name.ToUpper(), name.ToUpper()));
     }
 
-    public async Task<bool> AccountExists(Guid id)
+    public async Task<bool> AccountExists(int id)
     {
         return await _dbContext.Accounts.AnyAsync(a => a.Id == id);
     }

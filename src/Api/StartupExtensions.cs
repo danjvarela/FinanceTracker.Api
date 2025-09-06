@@ -5,6 +5,7 @@ using Application;
 using Microsoft.AspNetCore.OpenApi;
 using Microsoft.OpenApi.Models;
 using Persistence;
+using Persistence.Seeders;
 using Scalar.AspNetCore;
 
 namespace Api;
@@ -48,7 +49,27 @@ public static class StartupExtensions
         app.MapOpenApi();
         app.MapScalarApiReference();
 
+
+        _ = Task.Run(app.SeedDevelopmentDataAsync);
+
         return app;
+    }
+
+    private static async Task SeedDevelopmentDataAsync(this WebApplication app)
+    {
+        if (!app.Environment.IsDevelopment()) return;
+
+        using var scope = app.Services.CreateScope();
+        try
+        {
+            var seeder = scope.ServiceProvider.GetRequiredService<DevelopmentSeeder>();
+            await seeder.SeedAsync();
+        }
+        catch (Exception ex)
+        {
+            var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+            logger.LogError(ex, "An error occured while seeding the database");
+        }
     }
 }
 

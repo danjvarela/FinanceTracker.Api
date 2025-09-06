@@ -2,7 +2,7 @@ namespace Domain.Entities;
 
 public abstract class Entity
 {
-    public Guid Id { get; protected set; }
+    public int Id { get; set; }
 
     public DateTime CreatedAt { get; set; }
 

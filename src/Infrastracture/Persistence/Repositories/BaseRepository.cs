@@ -20,7 +20,7 @@ public class BaseRepository<T>(FinanceTrackerApiDbContext dbContext) : IAsyncRep
         await _dbContext.SaveChangesAsync();
     }
 
-    public async Task<T?> GetByIdAsync(Guid id)
+    public async Task<T?> GetByIdAsync(int id)
     {
         return await _dbContext.Set<T>().FindAsync(id);
     }

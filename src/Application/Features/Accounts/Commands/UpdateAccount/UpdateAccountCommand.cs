@@ -5,6 +5,6 @@ namespace Application.Features.Accounts.Commands.UpdateAccount;
 
 public class UpdateAccountCommand : IRequest
 {
-    public Guid Id { get; init; }
+    public int Id { get; init; }
     public string Name { get; init; } = string.Empty;
 }
