@@ -17,10 +17,9 @@ public class TransactionsController(IMediator mediator) : Controller
 
     [HttpGet("", Name = "GetAllTransactions")]
     [ProducesResponseType(typeof(GetTransactionsListQueryResponse), StatusCodes.Status200OK)]
-    public async Task<IActionResult> GetAllTransactions()
+    public async Task<IActionResult> GetAllTransactions([FromQuery] GetTransactionsListQuery query)
     {
-        var request = new GetTransactionsListQuery();
-        var response = await _mediator.Send(request);
+        var response = await _mediator.Send(query);
         return Ok(response);
     }
 

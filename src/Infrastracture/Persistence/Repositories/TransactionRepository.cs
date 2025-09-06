@@ -1,5 +1,6 @@
 using Application.Abstractions.Persistence;
 using Domain.Entities;
+using Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace Persistence.Repositories;
@@ -10,5 +11,34 @@ public class TransactionRepository(FinanceTrackerApiDbContext dbContext) : BaseR
     public async Task<bool> TransactionExists(int id)
     {
         return await _dbContext.Transactions.AnyAsync(t => t.Id == id);
+    }
+
+    public async Task<IReadOnlyList<Transaction>> GetFilteredTransactionsAsync(string? Search, int? CategoryId, int? AccountId, TransactionType? Type)
+    {
+        var collection = _dbContext.Transactions as IQueryable<Transaction>;
+
+        if (!string.IsNullOrWhiteSpace(Search))
+        {
+            collection = collection.Where(
+                t => !string.IsNullOrEmpty(t.Description) && t.Description.ToLower().Contains(Search.ToLower())
+            );
+        }
+
+        if (CategoryId != null)
+        {
+            collection = collection.Where(t => t.CategoryId == CategoryId);
+        }
+
+        if (AccountId != null)
+        {
+            collection = collection.Where(t => t.AccountId == AccountId);
+        }
+
+        if (Type != null)
+        {
+            collection = collection.Where(t => t.Type == Type);
+        }
+
+        return await collection.ToListAsync();
     }
 }

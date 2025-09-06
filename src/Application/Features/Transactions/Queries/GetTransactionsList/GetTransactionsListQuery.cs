@@ -1,7 +1,12 @@
+using Domain.Enums;
 using MediatR;
 
 namespace Application.Features.Transactions.Queries.GetTransactionsList;
 
 public class GetTransactionsListQuery : IRequest<GetTransactionsListQueryResponse>
 {
+    public string? Search { get; set; }
+    public int? CategoryId { get; set; }
+    public int? AccountId { get; set; }
+    public TransactionType? Type { get; set; }
 }
