@@ -11,4 +11,6 @@ public class GetTransactionsListQuery : IRequest<GetTransactionsListQueryRespons
     public TransactionType? Type { get; set; }
     public DateTime? DateFrom { get; set; }
     public DateTime? DateTo { get; set; }
+    public string? SortColumn { get; set; }
+    public string? SortOrder { get; set; }
 }

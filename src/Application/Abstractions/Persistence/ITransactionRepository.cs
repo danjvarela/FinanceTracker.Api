@@ -13,6 +13,8 @@ public interface ITransactionRepository : IAsyncRepository<Transaction>
         int? AccountId,
         TransactionType? Type,
         DateTime? DateFrom,
-        DateTime? DateTo
+        DateTime? DateTo,
+        string? SortColumn,
+        string? SortOrder
     );
 }

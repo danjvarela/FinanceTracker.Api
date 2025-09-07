@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using Application.Abstractions.Persistence;
 using Domain.Entities;
 using Domain.Enums;
@@ -19,7 +20,9 @@ public class TransactionRepository(FinanceTrackerApiDbContext dbContext) : BaseR
         int? AccountId,
         TransactionType? Type,
         DateTime? DateFrom,
-        DateTime? DateTo
+        DateTime? DateTo,
+        string? SortColumn,
+        string? SortOrder
     )
     {
         var collection = _dbContext.Transactions as IQueryable<Transaction>;
@@ -54,6 +57,22 @@ public class TransactionRepository(FinanceTrackerApiDbContext dbContext) : BaseR
         if (DateTo != null)
         {
             collection = collection.Where(t => t.Date <= DateTo);
+        }
+
+        Expression<Func<Transaction, object>> columnSelector = SortColumn?.ToLower() switch
+        {
+            "description" => transaction => transaction.Description,
+            "date" => transaction => transaction.Date,
+            _ => transaction => transaction.Date,
+        };
+
+        if (SortOrder == "desc")
+        {
+            collection = collection.OrderByDescending(columnSelector);
+        }
+        else
+        {
+            collection = collection.OrderBy(columnSelector);
         }
 
         return await collection.ToListAsync();

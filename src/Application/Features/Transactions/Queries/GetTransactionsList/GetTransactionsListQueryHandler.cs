@@ -19,7 +19,9 @@ public class GetTransactionsListQueryHandler(IMapper mapper, ITransactionReposit
             AccountId: request.AccountId,
             Type: request.Type,
             DateFrom: request.DateFrom,
-            DateTo: request.DateTo
+            DateTo: request.DateTo,
+            SortColumn: request.SortColumn,
+            SortOrder: request.SortOrder
         );
         return new GetTransactionsListQueryResponse
         {
