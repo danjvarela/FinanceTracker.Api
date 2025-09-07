@@ -2,19 +2,23 @@ using System.Linq.Expressions;
 using Application.Abstractions.Persistence;
 using Domain.Entities;
 using Domain.Enums;
+using Domain.Responses;
 using Microsoft.EntityFrameworkCore;
 
 namespace Persistence.Repositories;
 
+
 public class TransactionRepository(FinanceTrackerApiDbContext dbContext) : BaseRepository<Transaction>(dbContext), ITransactionRepository
 {
+    private readonly static int DEFAULT_PAGE_SIZE = 10;
+
     private readonly FinanceTrackerApiDbContext _dbContext = dbContext;
     public async Task<bool> TransactionExists(int id)
     {
         return await _dbContext.Transactions.AnyAsync(t => t.Id == id);
     }
 
-    public async Task<IReadOnlyList<Transaction>> GetFilteredTransactionsAsync(
+    public async Task<PaginatedResponse<Transaction>> GetFilteredTransactionsAsync(
         string? Search,
         int? CategoryId,
         int? AccountId,
@@ -22,7 +26,9 @@ public class TransactionRepository(FinanceTrackerApiDbContext dbContext) : BaseR
         DateTime? DateFrom,
         DateTime? DateTo,
         string? SortColumn,
-        string? SortOrder
+        string? SortOrder,
+        int? Page,
+        int? PageSize
     )
     {
         var collection = _dbContext.Transactions as IQueryable<Transaction>;
@@ -75,6 +81,17 @@ public class TransactionRepository(FinanceTrackerApiDbContext dbContext) : BaseR
             collection = collection.OrderBy(columnSelector);
         }
 
-        return await collection.ToListAsync();
+        int total = await collection.CountAsync();
+        int page = Page ?? 1;
+        int pageSize = PageSize ?? DEFAULT_PAGE_SIZE;
+
+        return new PaginatedResponse<Transaction>
+        {
+            Data = await collection.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync(),
+            Page = page,
+            PageSize = pageSize,
+            Total = total
+        };
+
     }
 }

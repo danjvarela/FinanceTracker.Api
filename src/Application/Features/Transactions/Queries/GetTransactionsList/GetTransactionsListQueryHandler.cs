@@ -13,7 +13,7 @@ public class GetTransactionsListQueryHandler(IMapper mapper, ITransactionReposit
     public async Task<GetTransactionsListQueryResponse> Handle(GetTransactionsListQuery request,
         CancellationToken cancellationToken)
     {
-        var allTransactions = await _transactionRepository.GetFilteredTransactionsAsync(
+        var response = await _transactionRepository.GetFilteredTransactionsAsync(
             Search: request.Search,
             CategoryId: request.CategoryId,
             AccountId: request.AccountId,
@@ -21,11 +21,17 @@ public class GetTransactionsListQueryHandler(IMapper mapper, ITransactionReposit
             DateFrom: request.DateFrom,
             DateTo: request.DateTo,
             SortColumn: request.SortColumn,
-            SortOrder: request.SortOrder
+            SortOrder: request.SortOrder,
+            Page: request.Page,
+            PageSize: request.PageSize
         );
+
         return new GetTransactionsListQueryResponse
         {
-            Data = _mapper.Map<List<TransactionDto>>(allTransactions)
+            Data = _mapper.Map<List<TransactionDto>>(response.Data),
+            Page = response.Page,
+            PageSize = response.PageSize,
+            Total = response.Total
         };
     }
 }
